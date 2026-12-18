@@ -15,7 +15,10 @@
    const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:decode(payload.salt),iterations:payload.iterations},material,{name:'AES-GCM',length:256},false,['decrypt']);
    let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(payload.iv)},key,decode(payload.ciphertext));}catch{throw new Error('password');}
-   input.value='';document.open();document.write(new TextDecoder().decode(plain));document.close();
+   input.value='';
+   const frame=document.createElement('iframe');frame.id='demo-app';frame.title='Pre-Sign Position Player Mapping';frame.style.cssText='display:block;width:100%;height:100vh;border:0;';
+   const app=new TextDecoder().decode(plain).replace('globalThis.location.pathname,','"/pre-sign-position-player-mapping/",').replace('globalThis.location.search,','"",');
+   document.querySelector('style')?.remove();document.documentElement.style.cssText='margin:0;background:#f2f5fb;';document.body.style.cssText='margin:0;';document.body.replaceChildren(frame);frame.srcdoc=app;
   }catch(err){error.textContent=err.message==='password'?'That password did not unlock the demo. Try again.':'The demo could not be opened. Check your connection and try again.';button.disabled=false;button.textContent='Open player map';input.focus();}
  });
 })();
